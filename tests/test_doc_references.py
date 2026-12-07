@@ -50,6 +50,15 @@ SCANNED = [
 ]
 SCANNED_GLOBS = ["src/*.py", "tests/*.py", "scripts/*.py", "docs/*.md"]
 
+# Copied verbatim from the collaboration kit. They name files that are only
+# created when first needed, or that git ignores here, so their pointers are
+# not claims that the file exists.
+KIT_SUPPLIED = {
+    "docs/cold-review.md",
+    "docs/uiux-exploration.md",
+    "docs/uiux-resources.md",
+}
+
 # A bare name, optionally with directories in front of it. The leading guard
 # keeps a path-qualified name in one piece instead of matching its tail.
 BARE = re.compile(r"(?<![\w/.-])((?:[\w.-]+/)*[\w.-]+\.md)\b")
@@ -68,7 +77,11 @@ def _scanned_files():
     found = [ROOT / name for name in SCANNED]
     for pattern in SCANNED_GLOBS:
         found.extend(sorted(ROOT.glob(pattern)))
-    return [path for path in found if path.exists()]
+    return [
+        path
+        for path in found
+        if path.exists() and path.relative_to(ROOT).as_posix() not in KIT_SUPPLIED
+    ]
 
 
 def _references(path):
