@@ -11,7 +11,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "D:/my-projects/Discord-Drive/venv/Scripts/python.exe D:/my-projects/Discord-Drive/.claude/hooks/extract-decisions.py"
+            "command": "D:/my-projects/Discord-SFTP-Drive/venv/Scripts/python.exe D:/my-projects/Discord-SFTP-Drive/.claude/hooks/extract-decisions.py"
           }
         ]
       }
