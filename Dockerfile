@@ -17,7 +17,8 @@ RUN useradd --create-home --uid 10001 appuser
 WORKDIR /app
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN python -m pip install --no-cache-dir --upgrade "pip>=26.2.2" "certifi>=2026.10.19" && \
+    pip install --no-cache-dir -r requirements.txt
 
 COPY src/ ./src/
 
