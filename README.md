@@ -292,9 +292,6 @@ device has three routes with different costs — see
 
    <img src="docs/images/trash.png" alt="Trash view listing one deleted file, with a restore button and a delete-for-ever button on its row" width="720">
 
-The screenshots are generated from the real UI with fake data; see
-[`docs/visual-guide.md`](docs/visual-guide.md) to regenerate them.
-
 </details>
 
 Signing in unwraps the master key into process memory for the life of the
@@ -325,33 +322,12 @@ sweep is a background scan, not a timer accurate to the second.
 | File | What it holds |
 | --- | --- |
 | [`docs/OPERATIONS.md`](docs/OPERATIONS.md) | Remote access, backup and recovery, changing the password, troubleshooting, known limits. |
-| [`docs/visual-guide.md`](docs/visual-guide.md) | Plan for screenshots and GIFs in this README: format, where images live, how they are regenerated. Chinese. |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Building from source, running the tests, proposing a change. |
 | [`.env.example`](.env.example) | Every setting and what getting it wrong costs. |
-| [`docs/decisions/`](docs/decisions/) | Every settled decision with its reasoning, one file each. Start here for "why is it like that". Written in Chinese. |
-| [`ROADMAP.md`](ROADMAP.md) | Open work, hard constraints and the current test baseline. Chinese. |
-| [`SOP.md`](SOP.md) | Index of recurring problems; the entries, grouped by symptom, are under `SOP/`. Mostly environment traps. Chinese. |
-| [`design-multi-user.md`](design-multi-user.md) | The structural steps have landed; opening a second account has not. Its banner says which is which. |
-| [`design-node-identity-integrity.md`](design-node-identity-integrity.md) | Built; its banner lists the four places plan and result diverged. |
-| [`design-standalone.md`](design-standalone.md) | How the metadata store was replaced without touching `vfs.py`, and the route that was rejected. |
-| [`client/README.md`](client/README.md) | The two npm packages: the file manager and the desktop shell. |
 | [`SECURITY.md`](SECURITY.md) | How to report a vulnerability. Not a public issue. |
-| [`CLAUDE.md`](CLAUDE.md) | Collaboration rules for AI-assisted work on this repo. Chinese. |
 
-Source lives in `src/`:
-
-| Module | What it is |
-| --- | --- |
-| `sftp.py` | The SFTP protocol surface |
-| `web.py` | The HTTP one, with `websession.py` and `webauth.py` behind it |
-| `vfs.py` | The filesystem both surfaces talk to |
-| `crypto.py`, `keystore.py` | Chunk encryption; master key wrapping |
-| `users.py` | The account and the password check |
-| `discord_api.py`, `ratelimit.py` | The Discord client and its backoff |
-| `db.py`, `sqlitedb.py` | MongoDB, and SQLite behind the same interface |
-| `standalone.py` | The no-Docker entry point: data directory, `drive.env`, password prompt |
-| `jobs.py` | Emptying the trash as a polled job: real progress, cancellation, dies with the session |
-| `config.py`, `main.py` | Settings; startup and shutdown |
+Design notes, decision records, the roadmap and a map of the source are listed in
+[`CONTRIBUTING.md`](CONTRIBUTING.md#where-things-are).
 
 ---
 

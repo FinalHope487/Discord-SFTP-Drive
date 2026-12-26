@@ -122,6 +122,38 @@ The desktop app carries no copy of the web client. The session cookie is
 send it, so the shell is a window plus a first-run screen asking where the
 server is — or asking for the password, when it is running the backend itself.
 
+## Where things are
+
+The user-facing documents are listed in the README. These are for working on the
+code:
+
+| File | What it holds |
+| --- | --- |
+| [`docs/visual-guide.md`](docs/visual-guide.md) | Plan for screenshots and GIFs in the README: format, where images live, how they are regenerated. Chinese. |
+| [`docs/decisions/`](docs/decisions/) | Every settled decision with its reasoning, one file each. Start here for "why is it like that". Written in Chinese. |
+| [`ROADMAP.md`](ROADMAP.md) | Open work, hard constraints and the current test baseline. Chinese. |
+| [`SOP.md`](SOP.md) | Index of recurring problems; the entries, grouped by symptom, are under `SOP/`. Mostly environment traps. Chinese. |
+| [`design-multi-user.md`](design-multi-user.md) | The structural steps have landed; opening a second account has not. Its banner says which is which. |
+| [`design-node-identity-integrity.md`](design-node-identity-integrity.md) | Built; its banner lists the four places plan and result diverged. |
+| [`design-standalone.md`](design-standalone.md) | How the metadata store was replaced without touching `vfs.py`, and the route that was rejected. |
+| [`client/README.md`](client/README.md) | The two npm packages: the file manager and the desktop shell. |
+| [`CLAUDE.md`](CLAUDE.md) | Collaboration rules for AI-assisted work on this repo. Chinese. |
+
+Source lives in `src/`:
+
+| Module | What it is |
+| --- | --- |
+| `sftp.py` | The SFTP protocol surface |
+| `web.py` | The HTTP one, with `websession.py` and `webauth.py` behind it |
+| `vfs.py` | The filesystem both surfaces talk to |
+| `crypto.py`, `keystore.py` | Chunk encryption; master key wrapping |
+| `users.py` | The account and the password check |
+| `discord_api.py`, `ratelimit.py` | The Discord client and its backoff |
+| `db.py`, `sqlitedb.py` | MongoDB, and SQLite behind the same interface |
+| `standalone.py` | The no-Docker entry point: data directory, `drive.env`, password prompt |
+| `jobs.py` | Emptying the trash as a polled job: real progress, cancellation, dies with the session |
+| `config.py`, `main.py` | Settings; startup and shutdown |
+
 ## Style
 
 Match the surrounding code. There is no formatter to run and no lint config to
@@ -141,7 +173,7 @@ test count in this file has been wrong twice for that reason.
 | `README.md` | What it is, the ToS risk, choosing a build, setup, everyday use. The landing page — every other document must be reachable from it. |
 | `docs/OPERATIONS.md` | Remote access, backup and recovery, troubleshooting, known limits. |
 | `docs/visual-guide.md` | How usage screenshots and GIFs are made and where they live. Chinese. |
-| `CONTRIBUTING.md` | Building, testing, and the bar for "done". Every test number in the project lives here. |
+| `CONTRIBUTING.md` | Building, testing, the bar for "done", and the map of design docs and source modules. Every test number in the project lives here. |
 | `.env.example` | Every setting and what getting it wrong costs. |
 | `docs/decisions/` | Why anything is the way it is, one file per decision. Chinese. |
 | `ROADMAP.md` | Open work and the current test baseline. Chinese. |
