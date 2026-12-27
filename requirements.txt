@@ -5,8 +5,8 @@
 # side calls lseek(SEEK_DATA) straight on the handle object, past every
 # SFTPServer override here. `DiscordFile.seek` answers it; read that docstring
 # before touching this pin, because the failure it avoids is silent.
-asyncssh==2.24.1
-cryptography==50.0.2
+asyncssh==2.25.0
+cryptography==51.0.1
 motor==3.7.1
 # Still pinned, but no longer to hold pymongo back: motor 3.7.1 declares
 # >=4.9,<5 and imports fine against it. The pin exists because motor reaches

@@ -7,7 +7,7 @@
 -r requirements.txt
 
 pytest==9.2.0
-pytest-asyncio==1.4.1
+pytest-asyncio==1.5.0
 pyflakes==4.1.0
 
 # Builds the standalone drive -- the one that runs without Docker, on SQLite.
